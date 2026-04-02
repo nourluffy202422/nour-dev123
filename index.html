@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevBots | بوتات & مواقع احترافية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --cyan: #00d4ff;
+            --cyan2: #00ffcc;
+            --dark: #080c14;
+            --dark2: #0d1526;
+            --text: #e2eaf5;
+            --muted: #6b84a8;
+            --card: rgba(13,21,38,0.9);
+            --border: rgba(0,212,255,0.18);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Tajawal',sans-serif; background:var(--dark); color:var(--text); overflow-x:hidden; }
+        body::before {
+            content:''; position:fixed; inset:0;
+            background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events:none; z-index:0; opacity:0.5;
+        }
+        .orb { position:fixed; border-radius:50%; filter:blur(130px); pointer-events:none; z-index:0; animation:orbFloat 8s ease-in-out infinite alternate; }
+        .orb-1 { width:700px; height:700px; background:rgba(0,212,255,0.055); top:-250px; right:-200px; }
+        .orb-2 { width:450px; height:450px; background:rgba(0,255,204,0.045); bottom:10%; left:-100px; animation-delay:3s; }
+        .orb-3 { width:320px; height:320px; background:rgba(0,80,255,0.06); top:45%; right:5%; animation-delay:5s; }
+        @keyframes orbFloat { from{transform:translateY(0) scale(1)} to{transform:translateY(-40px) scale(1.05)} }
+
+        /* NAV */
+        nav { position:fixed; top:0; left:0; right:0; z-index:200; padding:16px 60px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); background:rgba(8,12,20,0.85); backdrop-filter:blur(24px); }
+        .nav-logo { font-family:'Space Mono',monospace; font-size:20px; font-weight:700; color:var(--cyan); letter-spacing:2px; text-shadow:0 0 24px rgba(0,212,255,0.55); }
+        .nav-links { display:flex; gap:32px; list-style:none; }
+        .nav-links a { text-decoration:none; color:var(--muted); font-size:15px; font-weight:500; transition:color 0.3s; position:relative; }
+        .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--cyan); transform:scaleX(0); transition:transform 0.3s; transform-origin:right; }
+        .nav-links a:hover { color:var(--cyan); }
+        .nav-links a:hover::after { transform:scaleX(1); transform-origin:left; }
+        .nav-cta { padding:9px 24px !important; border:1px solid var(--cyan) !important; border-radius:6px; color:var(--cyan) !important; font-weight:700 !important; }
+        .nav-cta:hover { background:rgba(0,212,255,0.1) !important; box-shadow:0 0 18px rgba(0,212,255,0.25) !important; }
+        .mobile-auth-btn { display:none; padding:9px 20px; border:1px solid var(--cyan); border-radius:7px; background:transparent; color:var(--cyan); font-family:'Tajawal',sans-serif; font-size:14px; font-weight:700; cursor:pointer; }
+
+        /* HERO */
+        .hero { position:relative; z-index:1; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:120px 60px 80px; text-align:center; flex-direction:column; }
+        .hero-badge { display:inline-flex; align-items:center; gap:8px; padding:7px 18px; border:1px solid var(--border); border-radius:40px; font-size:13px; color:var(--cyan); background:rgba(0,212,255,0.06); margin-bottom:28px; animation:fadeUp 0.8s ease both; }
+        .hero-badge span { width:8px; height:8px; background:var(--cyan); border-radius:50%; box-shadow:0 0 8px var(--cyan); animation:pulse 1.5s ease infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+        .hero h1 { font-size:clamp(48px,8vw,96px); font-weight:900; line-height:1.05; animation:fadeUp 0.8s ease 0.15s both; }
+        .hero h1 .line1 { display:block; color:var(--text); }
+        .hero h1 .line2 { display:block; color:var(--cyan); text-shadow:0 0 60px rgba(0,212,255,0.4); }
+        .hero-sub { max-width:560px; margin:22px auto 0; font-size:18px; color:var(--muted); line-height:1.7; animation:fadeUp 0.8s ease 0.3s both; }
+        .hero-btns { display:flex; gap:16px; margin-top:42px; justify-content:center; animation:fadeUp 0.8s ease 0.45s both; }
+        .btn-primary { padding:14px 34px; border-radius:8px; border:none; cursor:pointer; background:var(--cyan); color:#080c14; font-family:'Tajawal',sans-serif; font-size:16px; font-weight:800; transition:all 0.3s; box-shadow:0 0 30px rgba(0,212,255,0.3); }
+        .btn-primary:hover { transform:translateY(-3px); box-shadow:0 0 50px rgba(0,212,255,0.55); }
+        .btn-outline { padding:14px 34px; border-radius:8px; border:1px solid var(--border); cursor:pointer; background:transparent; color:var(--text); font-family:'Tajawal',sans-serif; font-size:16px; font-weight:700; transition:all 0.3s; }
+        .btn-outline:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(0,212,255,0.06); }
+        .hero-stats { display:flex; gap:60px; margin-top:70px; animation:fadeUp 0.8s ease 0.6s both; }
+        .stat { text-align:center; }
+        .stat-num { font-family:'Space Mono',monospace; font-size:36px; font-weight:700; color:var(--cyan); }
+        .stat-label { font-size:13px; color:var(--muted); margin-top:4px; }
+        .scroll-line { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--muted); font-size:12px; letter-spacing:2px; }
+        .scroll-line::after { content:''; display:block; width:1px; height:50px; background:linear-gradient(to bottom,var(--cyan),transparent); animation:scrollAnim 2s ease infinite; }
+        @keyframes scrollAnim { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+        /* SECTIONS */
+        section { position:relative; z-index:1; padding:100px 60px; }
+        .section-label { font-size:12px; letter-spacing:4px; color:var(--cyan); font-family:'Space Mono',monospace; text-transform:uppercase; margin-bottom:14px; }
+        .section-title { font-size:clamp(32px,5vw,52px); font-weight:800; line-height:1.15; }
+        .section-title span { color:var(--cyan); }
+
+        /* ABOUT */
+        .about { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+        .about-text p { font-size:17px; color:var(--muted); line-height:1.85; margin-top:20px; }
+        .about-skills { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+        .skill-tag { padding:7px 16px; border:1px solid var(--border); border-radius:6px; font-size:13px; color:var(--cyan); background:rgba(0,212,255,0.06); font-family:'Space Mono',monospace; transition:all 0.3s; cursor:default; }
+        .skill-tag:hover { background:rgba(0,212,255,0.14); border-color:var(--cyan); transform:translateY(-2px); }
+        .code-block { background:var(--dark2); border:1px solid var(--border); border-radius:12px; padding:28px 32px; font-family:'Space Mono',monospace; font-size:13px; line-height:1.9; box-shadow:0 0 40px rgba(0,212,255,0.08); }
+        .code-block .ln { color:rgba(107,132,168,0.35); margin-left:16px; user-select:none; }
+        .ck { color:#ff79c6; } .cv { color:var(--cyan2); } .cs { color:#f1fa8c; } .cm { color:var(--muted); }
+
+        /* SERVICES */
+        .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:52px; }
+        .service-card { border:1px solid var(--border); border-radius:14px; padding:36px 28px; background:var(--card); transition:all 0.35s; cursor:pointer; position:relative; overflow:hidden; }
+        .service-card::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 30% 30%,rgba(0,212,255,0.07),transparent 65%); opacity:0; transition:opacity 0.4s; }
+        .service-card:hover { border-color:rgba(0,212,255,0.45); transform:translateY(-6px); box-shadow:0 20px 60px rgba(0,212,255,0.1); }
+        .service-card:hover::before { opacity:1; }
+        .svc-icon { width:54px; height:54px; border-radius:12px; background:rgba(0,212,255,0.1); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--cyan); margin-bottom:22px; transition:all 0.3s; }
+        .service-card:hover .svc-icon { background:rgba(0,212,255,0.2); box-shadow:0 0 20px rgba(0,212,255,0.3); }
+        .svc-title { font-size:20px; font-weight:700; margin-bottom:12px; }
+        .svc-desc { font-size:14px; color:var(--muted); line-height:1.75; }
+        .svc-price { display:inline-block; margin-top:20px; padding:6px 16px; border-radius:20px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.25); font-size:13px; color:var(--cyan); font-family:'Space Mono',monospace; }
+
+        /* STORE */
+        .store-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; margin-top:52px; }
+        .store-card { border:1px solid var(--border); border-radius:16px; overflow:hidden; background:var(--card); transition:all 0.35s; }
+        .store-card:hover { border-color:rgba(0,212,255,0.4); transform:translateY(-5px); box-shadow:0 24px 70px rgba(0,212,255,0.1); }
+        .store-header { padding:28px 28px 18px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:16px; }
+        .store-icon { width:50px; height:50px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+        .si-wa { background:linear-gradient(135deg,rgba(37,211,102,0.2),rgba(37,211,102,0.05)); color:#25d366; border:1px solid rgba(37,211,102,0.3); }
+        .si-tg { background:linear-gradient(135deg,rgba(0,136,204,0.2),rgba(0,136,204,0.05)); color:#0088cc; border:1px solid rgba(0,136,204,0.3); }
+        .si-web { background:linear-gradient(135deg,rgba(0,212,255,0.2),rgba(0,212,255,0.05)); color:var(--cyan); border:1px solid var(--border); }
+        .si-full { background:linear-gradient(135deg,rgba(255,121,198,0.2),rgba(255,121,198,0.05)); color:#ff79c6; border:1px solid rgba(255,121,198,0.3); }
+        .store-info h3 { font-size:19px; font-weight:700; }
+        .store-info p { font-size:13px; color:var(--muted); margin-top:3px; }
+        .store-body { padding:20px 28px 28px; }
+        .store-features { list-style:none; margin-bottom:22px; }
+        .store-features li { font-size:14px; color:var(--muted); padding:8px 0; display:flex; align-items:center; gap:10px; border-bottom:1px solid rgba(255,255,255,0.04); }
+        .store-features li:last-child { border:none; }
+        .store-features li i { color:var(--cyan); font-size:11px; flex-shrink:0; }
+        .store-footer { display:flex; align-items:center; justify-content:space-between; }
+        .store-price .from { font-size:11px; color:var(--muted); font-family:'Space Mono',monospace; }
+        .store-price .amount { font-size:24px; font-weight:700; color:var(--cyan); font-family:'Space Mono',monospace; }
+        .store-price .unit { font-size:12px; color:var(--muted); }
+        .btn-store { padding:10px 22px; border-radius:8px; border:1px solid var(--cyan); background:transparent; color:var(--cyan); font-family:'Tajawal',sans-serif; font-size:14px; font-weight:700; cursor:pointer; transition:all 0.3s; }
+        .btn-store:hover { background:rgba(0,212,255,0.12); box-shadow:0 0 20px rgba(0,212,255,0.2); }
+
+        /* CONTACT */
+        .contact-wrap { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+        .contact-info p { font-size:16px; color:var(--muted); line-height:1.8; margin-top:18px; }
+        .contact-channels { margin-top:36px; display:flex; flex-direction:column; gap:14px; }
+        .channel { display:flex; align-items:center; gap:16px; padding:16px 20px; border:1px solid var(--border); border-radius:10px; background:var(--card); text-decoration:none; color:var(--text); transition:all 0.3s; }
+        .channel:hover { border-color:var(--cyan); transform:translateX(-6px); background:rgba(0,212,255,0.05); }
+        .ch-icon { width:42px; height:42px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:18px; }
+        .channel-text strong { font-size:15px; display:block; }
+        .channel-text span { font-size:13px; color:var(--muted); }
+        .contact-form { border:1px solid var(--border); border-radius:14px; padding:36px; background:var(--card); }
+        .contact-form h3 { font-size:20px; font-weight:700; margin-bottom:28px; }
+        .form-field { position:relative; width:100%; height:46px; margin-bottom:28px; }
+        .form-field input { width:100%; height:100%; background:transparent; border:none; outline:none; font-size:14px; color:#fff; border-bottom:1.5px solid rgba(255,255,255,0.2); padding-right:28px; transition:.4s; font-family:'Tajawal',sans-serif; }
+        .form-field input:focus,.form-field input:valid { border-bottom-color:var(--cyan); }
+        .form-field label { position:absolute; top:50%; left:0; transform:translateY(-50%); font-size:14px; color:rgba(255,255,255,0.45); transition:.4s; pointer-events:none; }
+        .form-field input:focus~label,.form-field input:valid~label { top:-4px; font-size:11px; color:var(--cyan); }
+        .form-field i { position:absolute; top:50%; right:0; transform:translateY(-50%); font-size:14px; color:rgba(255,255,255,0.3); transition:.4s; }
+        .form-field input:focus~i,.form-field input:valid~i { color:var(--cyan); }
+        textarea.form-ta { width:100%; min-height:100px; background:transparent; border:none; border-bottom:1.5px solid rgba(255,255,255,0.2); outline:none; color:#fff; font-size:14px; font-family:'Tajawal',sans-serif; resize:none; padding-bottom:8px; transition:.3s; margin-bottom:24px; }
+        textarea.form-ta:focus { border-bottom-color:var(--cyan); }
+
+        /* ─── AUTH MODAL ─── */
+        .modal-overlay { position:fixed; inset:0; z-index:1000; background:rgba(4,8,16,0.93); backdrop-filter:blur(16px); display:none; align-items:center; justify-content:center; opacity:0; transition:opacity 0.4s; }
+        .modal-overlay.show { display:flex; }
+        .modal-overlay.visible { opacity:1; }
+        .auth-wrapper { position:relative; width:100%; max-width:820px; height:510px; border:1.5px solid var(--cyan); box-shadow:0 0 70px rgba(0,212,255,0.2),0 0 140px rgba(0,212,255,0.07); overflow:hidden; border-radius:16px; margin:20px; }
+        .auth-wrapper .bg-shape { position:absolute; right:0; top:-5px; height:650px; width:900px; background:linear-gradient(45deg,#080c14,rgba(0,212,255,0.75)); transform:rotate(10deg) skewY(40deg); transform-origin:bottom right; transition:1.5s ease; transition-delay:1.6s; z-index:0; }
+        .auth-wrapper.toggled .bg-shape { transform:rotate(0deg) skewY(0deg); transition-delay:.5s; }
+        .auth-wrapper .bg-shape2 { position:absolute; left:250px; top:100%; height:750px; width:900px; background:#080c14; border-top:2px solid var(--cyan); transform:rotate(0deg) skewY(0deg); transform-origin:bottom left; transition:1.5s ease; transition-delay:.5s; z-index:0; }
+        .auth-wrapper.toggled .bg-shape2 { transform:rotate(-11deg) skewY(-41deg); transition-delay:1.2s; }
+        .creds-panel { position:absolute; top:0; width:50%; height:100%; display:flex; flex-direction:column; justify-content:center; z-index:2; }
+        .creds-panel.signin { left:0; padding:0 34px; }
+        .creds-panel.signup { right:0; padding:0 34px; }
+        .creds-panel h2 { font-size:26px; font-weight:800; text-align:center; color:#fff; margin-bottom:4px; }
+        /* signin slides */
+        .creds-panel.signin .sl { transform:translateX(0%); transition:.7s; opacity:1; }
+        .creds-panel.signin .sl:nth-child(1){transition-delay:2.1s}.creds-panel.signin .sl:nth-child(2){transition-delay:2.2s}.creds-panel.signin .sl:nth-child(3){transition-delay:2.3s}.creds-panel.signin .sl:nth-child(4){transition-delay:2.4s}.creds-panel.signin .sl:nth-child(5){transition-delay:2.5s}.creds-panel.signin .sl:nth-child(6){transition-delay:2.6s}
+        .auth-wrapper.toggled .creds-panel.signin .sl { transform:translateX(-130%); opacity:0; }
+        .auth-wrapper.toggled .creds-panel.signin .sl:nth-child(1){transition-delay:0s}.auth-wrapper.toggled .creds-panel.signin .sl:nth-child(2){transition-delay:.1s}.auth-wrapper.toggled .creds-panel.signin .sl:nth-child(3){transition-delay:.2s}.auth-wrapper.toggled .creds-panel.signin .sl:nth-child(4){transition-delay:.3s}.auth-wrapper.toggled .creds-panel.signin .sl:nth-child(5){transition-delay:.4s}.auth-wrapper.toggled .creds-panel.signin .sl:nth-child(6){transition-delay:.5s}
+        /* signup slides */
+        .creds-panel.signup .sl { transform:translateX(130%); transition:.7s ease; opacity:0; filter:blur(8px); }
+        .creds-panel.signup .sl:nth-child(1){transition-delay:0s}.creds-panel.signup .sl:nth-child(2){transition-delay:.1s}.creds-panel.signup .sl:nth-child(3){transition-delay:.2s}.creds-panel.signup .sl:nth-child(4){transition-delay:.3s}.creds-panel.signup .sl:nth-child(5){transition-delay:.4s}.creds-panel.signup .sl:nth-child(6){transition-delay:.5s}.creds-panel.signup .sl:nth-child(7){transition-delay:.6s}
+        .auth-wrapper.toggled .creds-panel.signup .sl { transform:translateX(0%); opacity:1; filter:blur(0); }
+        .auth-wrapper.toggled .creds-panel.signup .sl:nth-child(1){transition-delay:1.7s}.auth-wrapper.toggled .creds-panel.signup .sl:nth-child(2){transition-delay:1.8s}.auth-wrapper.toggled .creds-panel.signup .sl:nth-child(3){transition-delay:1.9s}.auth-wrapper.toggled .creds-panel.signup .sl:nth-child(4){transition-delay:2.0s}.auth-wrapper.toggled .creds-panel.signup .sl:nth-child(5){transition-delay:2.1s}.auth-wrapper.toggled .creds-panel.signup .sl:nth-child(6){transition-delay:2.2s}.auth-wrapper.toggled .creds-panel.signup .sl:nth-child(7){transition-delay:2.3s}
+        /* field */
+        .field-w { position:relative; width:100%; height:44px; margin-top:16px; }
+        .field-w input { width:100%; height:100%; background:transparent; border:none; outline:none; font-size:14px; color:#fff; font-weight:500; border-bottom:1.5px solid rgba(255,255,255,0.22); padding-right:26px; transition:.4s; font-family:'Tajawal',sans-serif; }
+        .field-w input:focus,.field-w input:valid { border-bottom-color:var(--cyan); }
+        .field-w label { position:absolute; top:50%; left:0; transform:translateY(-50%); font-size:14px; color:rgba(255,255,255,0.45); transition:.4s; pointer-events:none; }
+        .field-w input:focus~label,.field-w input:valid~label { top:-3px; font-size:11px; color:var(--cyan); }
+        .field-w i { position:absolute; top:50%; right:0; transform:translateY(-50%); font-size:14px; color:rgba(255,255,255,0.3); transition:.4s; }
+        .field-w input:focus~i,.field-w input:valid~i { color:var(--cyan); }
+        /* auth submit with escape */
+        .submit-wrap { position:relative; width:100%; height:46px; margin-top:20px; overflow:hidden; }
+        .auth-submit { position:relative; width:100%; height:44px; background:transparent; border-radius:30px; cursor:pointer; font-size:14px; font-weight:700; border:1.5px solid var(--cyan); overflow:hidden; z-index:1; color:#fff; font-family:'Tajawal',sans-serif; transition:transform .25s ease, box-shadow .3s; }
+        .auth-submit::before { content:''; position:absolute; height:300%; width:100%; background:linear-gradient(#080c14,var(--cyan),#080c14,var(--cyan)); top:-100%; left:0; z-index:-1; transition:.5s; }
+        .auth-submit:hover::before { top:0; }
+        .auth-submit:hover { box-shadow:0 0 24px rgba(0,212,255,0.4); }
+        .auth-submit.esc-left  { transform:translateX(-200%) !important; }
+        .auth-submit.esc-top   { transform:translateY(-200%) !important; }
+        .auth-submit.esc-right { transform:translateX(200%) !important; }
+        .auth-submit.esc-bot   { transform:translateY(200%) !important; }
+        .auth-submit.no-esc    { transform:translate(0,0) !important; }
+        /* social */
+        .social-divider { display:flex; align-items:center; gap:10px; margin-top:14px; }
+        .social-divider::before,.social-divider::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.1); }
+        .social-divider span { font-size:11px; color:rgba(255,255,255,0.3); white-space:nowrap; }
+        .social-btns { display:flex; gap:10px; margin-top:12px; }
+        .social-btn { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; padding:9px 0; border-radius:8px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:#fff; font-size:13px; font-weight:600; cursor:pointer; transition:all .3s; font-family:'Tajawal',sans-serif; }
+        .social-btn:hover { border-color:rgba(255,255,255,0.3); background:rgba(255,255,255,0.09); transform:translateY(-2px); }
+        .social-btn.google:hover { border-color:rgba(234,67,53,0.5); }
+        .social-btn i { font-size:15px; }
+        .social-btn.google i { color:#ea4335; }
+        .switch-link { font-size:13px; text-align:center; margin-top:14px; color:rgba(255,255,255,0.4); }
+        .switch-link a { color:var(--cyan); text-decoration:none; font-weight:700; }
+        .auth-msg { font-size:12px; min-height:15px; margin-top:5px; text-align:center; transition:.3s; }
+        /* welcome panels */
+        .welcome-panel { position:absolute; top:0; height:100%; width:50%; display:flex; flex-direction:column; justify-content:center; z-index:2; }
+        .welcome-panel.signin { right:0; text-align:right; padding:0 38px 60px 110px; }
+        .welcome-panel.signup { left:0; text-align:left; padding:0 110px 60px 38px; pointer-events:none; }
+        .welcome-panel h2 { font-size:32px; font-weight:900; line-height:1.25; text-transform:uppercase; }
+        .welcome-panel p { font-size:14px; color:rgba(255,255,255,0.5); margin-top:10px; }
+        .welcome-panel.signin .sl { transform:translateX(0); transition:.7s; opacity:1; filter:blur(0); }
+        .welcome-panel.signin .sl:nth-child(1){transition-delay:2.0s}.welcome-panel.signin .sl:nth-child(2){transition-delay:2.1s}
+        .auth-wrapper.toggled .welcome-panel.signin .sl { transform:translateX(130%); opacity:0; filter:blur(8px); }
+        .auth-wrapper.toggled .welcome-panel.signin .sl:nth-child(1){transition-delay:0s}.auth-wrapper.toggled .welcome-panel.signin .sl:nth-child(2){transition-delay:.1s}
+        .welcome-panel.signup .sl { transform:translateX(-130%); transition:.7s; opacity:0; filter:blur(8px); }
+        .welcome-panel.signup .sl:nth-child(1){transition-delay:0s}.welcome-panel.signup .sl:nth-child(2){transition-delay:.1s}
+        .auth-wrapper.toggled .welcome-panel.signup .sl { transform:translateX(0); opacity:1; filter:blur(0); }
+        .auth-wrapper.toggled .welcome-panel.signup .sl:nth-child(1){transition-delay:1.7s}.auth-wrapper.toggled .welcome-panel.signup .sl:nth-child(2){transition-delay:1.8s}
+        .modal-close { position:absolute; top:14px; left:14px; z-index:10; width:32px; height:32px; border-radius:50%; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.5); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:13px; transition:all .3s; }
+        .modal-close:hover { border-color:var(--cyan); color:var(--cyan); }
+
+        /* FOOTER */
+        footer { position:relative; z-index:1; border-top:1px solid var(--border); padding:38px 60px; display:flex; align-items:center; justify-content:space-between; background:rgba(8,12,20,0.6); }
+        .footer-logo { font-family:'Space Mono',monospace; font-size:18px; color:var(--cyan); }
+        .footer-copy { font-size:13px; color:var(--muted); }
+        .footer-links { display:flex; gap:24px; }
+        .footer-links a { font-size:13px; color:var(--muted); text-decoration:none; transition:color .3s; }
+        .footer-links a:hover { color:var(--cyan); }
+
+        /* RESPONSIVE */
+        @media(max-width:960px) {
+            nav { padding:14px 24px; }
+            .nav-links { display:none; }
+            .mobile-auth-btn { display:block; }
+            section { padding:80px 24px; }
+            .hero { padding:100px 24px 60px; }
+            .hero-stats { gap:32px; flex-wrap:wrap; justify-content:center; }
+            .about { grid-template-columns:1fr; gap:40px; }
+            .services-grid { grid-template-columns:1fr 1fr; }
+            .store-grid { grid-template-columns:1fr; }
+            .contact-wrap { grid-template-columns:1fr; gap:40px; }
+            footer { flex-direction:column; gap:20px; text-align:center; padding:30px 24px; }
+            .auth-wrapper { height:auto; min-height:500px; }
+            .auth-wrapper .bg-shape,.auth-wrapper .bg-shape2 { display:none; }
+            .creds-panel { width:100%; position:relative; padding:32px 28px !important; }
+            .creds-panel.signup { right:auto; }
+            .welcome-panel { display:none; }
+            .creds-panel.signup { display:none; }
+            .auth-wrapper.toggled .creds-panel.signin { display:none; }
+            .auth-wrapper.toggled .creds-panel.signup { display:flex; }
+            .creds-panel.signup .sl { transform:none !important; opacity:1 !important; filter:none !important; }
+        }
+        @media(max-width:600px) {
+            .services-grid { grid-template-columns:1fr; }
+            .hero h1 { font-size:44px; }
+            .hero-btns { flex-direction:column; align-items:center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- ── AUTH MODAL ── -->
+<div class="modal-overlay" id="authModal">
+    <div class="auth-wrapper" id="authWrapper">
+        <div class="bg-shape"></div>
+        <div class="bg-shape2"></div>
+        <button class="modal-close" id="modalClose"><i class="fa fa-times"></i></button>
+
+        <!-- SIGNIN -->
+        <div class="creds-panel signin">
+            <h2 class="sl">تسجيل الدخول</h2>
+            <div class="auth-msg sl" id="siMsg"></div>
+            <div class="field-w sl">
+                <input type="text" id="si-u" required>
+                <label>اسم المستخدم أو الإيميل</label>
+                <i class="fa fa-user"></i>
+            </div>
+            <div class="field-w sl">
+                <input type="password" id="si-p" required>
+                <label>كلمة المرور</label>
+                <i class="fa fa-lock"></i>
+            </div>
+            <div class="submit-wrap sl">
+                <button class="auth-submit" id="siBtn">دخول</button>
+            </div>
+            <div class="social-divider sl"><span>أو سجل دخول بواسطة</span></div>
+            <div class="social-btns sl">
+                <button class="social-btn github"><i class="fab fa-github"></i> GitHub</button>
+                <button class="social-btn google"><i class="fab fa-google"></i> Google</button>
+            </div>
+            <div class="switch-link sl">ما عندكش حساب؟ <a href="#" class="reg-trigger">سجل الآن</a></div>
+        </div>
+
+        <!-- SIGNUP -->
+        <div class="creds-panel signup">
+            <h2 class="sl">إنشاء حساب</h2>
+            <div class="auth-msg sl" id="suMsg"></div>
+            <div class="field-w sl">
+                <input type="text" id="su-u" required>
+                <label>اسم المستخدم</label>
+                <i class="fa fa-user"></i>
+            </div>
+            <div class="field-w sl">
+                <input type="email" id="su-e" required>
+                <label>البريد الإلكتروني</label>
+                <i class="fa fa-envelope"></i>
+            </div>
+            <div class="field-w sl">
+                <input type="password" id="su-p" required>
+                <label>كلمة المرور</label>
+                <i class="fa fa-lock"></i>
+            </div>
+            <div class="submit-wrap sl">
+                <button class="auth-submit" id="suBtn">إنشاء الحساب</button>
+            </div>
+            <div class="social-divider sl"><span>أو سجل بواسطة</span></div>
+            <div class="social-btns sl">
+                <button class="social-btn github"><i class="fab fa-github"></i> GitHub</button>
+                <button class="social-btn google"><i class="fab fa-google"></i> Google</button>
+            </div>
+            <div class="switch-link sl">عندك حساب؟ <a href="#" class="login-trigger">سجل دخول</a></div>
+        </div>
+
+        <!-- WELCOME SIGNIN -->
+        <div class="welcome-panel signin">
+            <h2 class="sl">أهلاً<br>بعودتك!</h2>
+            <p class="sl">سجل دخولك وتصفح خدماتنا</p>
+        </div>
+        <!-- WELCOME SIGNUP -->
+        <div class="welcome-panel signup">
+            <h2 class="sl">مرحباً<br>بك!</h2>
+            <p class="sl">أنشئ حسابك وابدأ معنا</p>
+        </div>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-logo">DEV<span style="color:#fff">BOTS</span></div>
+    <ul class="nav-links">
+        <li><a href="#about">من أنا</a></li>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#store">المتجر</a></li>
+        <li><a href="#contact">التواصل</a></li>
+        <li><a href="#" class="nav-cta open-auth">دخول / تسجيل</a></li>
+    </ul>
+    <button class="mobile-auth-btn open-auth">دخول</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge"><span></span> متاح للمشاريع الآن</div>
+    <h1>
+        <span class="line1">أبني لك</span>
+        <span class="line2">بوتات ومواقع</span>
+    </h1>
+    <p class="hero-sub">بوتات واتساب وتلغرام ذكية، ومواقع فخمة تبهر زبائنك. كل شيء من الصفر حتى النشر.</p>
+    <div class="hero-btns">
+        <button class="btn-primary" onclick="document.querySelector('#store').scrollIntoView({behavior:'smooth'})">تصفح المتجر</button>
+        <button class="btn-outline" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">تواصل معي</button>
+    </div>
+    <div class="hero-stats">
+        <div class="stat"><div class="stat-num">50+</div><div class="stat-label">مشروع منجز</div></div>
+        <div class="stat"><div class="stat-num">30+</div><div class="stat-label">عميل راضي</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">سنوات خبرة</div></div>
+    </div>
+    <div class="scroll-line">scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="about">
+        <div class="about-text">
+            <div class="section-label">// من أنا</div>
+            <h2 class="section-title">مطور متخصص في<br><span>الأتمتة والويب</span></h2>
+            <p>مطور Full-Stack متخصص في بناء بوتات ذكية لواتساب وتلغرام، ومواقع ويب فخمة بتصاميم عصرية وأداء عالي. أشتغل بشغف على كل مشروع كأنه مشروعي الشخصي.</p>
+            <p style="margin-top:12px">من فكرتك الأولى لحد ما الموقع أو البوت ينشر ويشتغل — أنا معك في كل خطوة.</p>
+            <div class="about-skills">
+                <span class="skill-tag">Node.js</span><span class="skill-tag">Python</span>
+                <span class="skill-tag">WhatsApp API</span><span class="skill-tag">Telegram Bot</span>
+                <span class="skill-tag">React</span><span class="skill-tag">MongoDB</span>
+                <span class="skill-tag">Firebase</span><span class="skill-tag">Docker</span>
+            </div>
+        </div>
+        <div>
+            <div class="code-block">
+                <div><span class="ln">01</span><span class="ck">const</span> <span class="cv">developer</span> <span class="cm">= {</span></div>
+                <div><span class="ln">02</span>  <span class="ck">name</span><span class="cm">:</span> <span class="cs">"DevBots"</span><span class="cm">,</span></div>
+                <div><span class="ln">03</span>  <span class="ck">skills</span><span class="cm">: [</span><span class="cs">"Bots"</span><span class="cm">,</span> <span class="cs">"Web"</span><span class="cm">],</span></div>
+                <div><span class="ln">04</span>  <span class="ck">available</span><span class="cm">:</span> <span class="cv">true</span><span class="cm">,</span></div>
+                <div><span class="ln">05</span>  <span class="ck">passion</span><span class="cm">:</span> <span class="cs">"∞"</span></div>
+                <div><span class="ln">06</span><span class="cm">};</span></div>
+                <div style="margin-top:10px"><span class="ln">08</span><span class="cv">developer</span><span class="cm">.</span><span class="ck">build</span><span class="cm">(</span><span class="cs">"your_dream"</span><span class="cm">);</span></div>
+                <div><span class="ln">09</span><span class="cm">// ✓ Project launched successfully</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background:rgba(13,21,38,0.35)">
+    <div style="text-align:center">
+        <div class="section-label">// الخدمات</div>
+        <h2 class="section-title">ماذا أقدم لك؟</h2>
+    </div>
+    <div class="services-grid">
+        <div class="service-card"><div class="svc-icon"><i class="fab fa-whatsapp"></i></div><div class="svc-title">بوت واتساب</div><div class="svc-desc">بوتات احترافية للرد التلقائي، إدارة الزبائن، المبيعات والتسويق. متصلة بقاعدة بيانات.</div><span class="svc-price">من 300 درهم</span></div>
+        <div class="service-card"><div class="svc-icon"><i class="fab fa-telegram"></i></div><div class="svc-title">بوت تلغرام</div><div class="svc-desc">بوتات تلغرام للمجموعات، المتاجر، المسابقات والإشعارات. مع لوحة تحكم كاملة.</div><span class="svc-price">من 250 درهم</span></div>
+        <div class="service-card"><div class="svc-icon"><i class="fa fa-globe"></i></div><div class="svc-title">موقع فخم</div><div class="svc-desc">مواقع تعريفية، متاجر إلكترونية ومنصات SaaS بتصميم عصري وأداء خارق على كل الأجهزة.</div><span class="svc-price">من 500 درهم</span></div>
+        <div class="service-card"><div class="svc-icon"><i class="fa fa-robot"></i></div><div class="svc-title">أتمتة كاملة</div><div class="svc-desc">ربط الأنظمة مع بعض: موقع + بوت + إشعارات + CRM. نظام متكامل يشتغل لوحدو.</div><span class="svc-price">من 800 درهم</span></div>
+        <div class="service-card"><div class="svc-icon"><i class="fa fa-paint-brush"></i></div><div class="svc-title">تصميم UI/UX</div><div class="svc-desc">تصاميم احترافية بـ Figma قبل البرمجة. تجربة مستخدم مدروسة ومظهر يبهر الزوار.</div><span class="svc-price">من 200 درهم</span></div>
+        <div class="service-card"><div class="svc-icon"><i class="fa fa-server"></i></div><div class="svc-title">استضافة & صيانة</div><div class="svc-desc">نشر على سيرفر سريع، SSL، نسخ احتياطية ومتابعة مستمرة لضمان استمرارية مشروعك.</div><span class="svc-price">من 100 درهم/شهر</span></div>
+    </div>
+</section>
+
+<!-- STORE -->
+<section id="store">
+    <div style="text-align:center">
+        <div class="section-label">// المتجر</div>
+        <h2 class="section-title">اختار <span>حزمتك</span></h2>
+    </div>
+    <div class="store-grid">
+        <div class="store-card">
+            <div class="store-header"><div class="store-icon si-wa"><i class="fab fa-whatsapp"></i></div><div class="store-info"><h3>بوت واتساب Pro</h3><p>رد تلقائي + إدارة زبائن</p></div></div>
+            <div class="store-body">
+                <ul class="store-features">
+                    <li><i class="fa fa-check-circle"></i>رد تلقائي ذكي على الرسائل</li>
+                    <li><i class="fa fa-check-circle"></i>قائمة منتجات / خدمات تفاعلية</li>
+                    <li><i class="fa fa-check-circle"></i>حفظ بيانات الزبائن تلقائياً</li>
+                    <li><i class="fa fa-check-circle"></i>إرسال حملات تسويقية</li>
+                    <li><i class="fa fa-check-circle"></i>لوحة تحكم ويب</li>
+                </ul>
+                <div class="store-footer"><div class="store-price"><div class="from">يبدأ من</div><span class="amount">300</span><span class="unit"> درهم</span></div><button class="btn-store open-auth">اطلب الآن</button></div>
+            </div>
+        </div>
+        <div class="store-card">
+            <div class="store-header"><div class="store-icon si-tg"><i class="fab fa-telegram"></i></div><div class="store-info"><h3>بوت تلغرام Pro</h3><p>إدارة مجموعات + متجر</p></div></div>
+            <div class="store-body">
+                <ul class="store-features">
+                    <li><i class="fa fa-check-circle"></i>إدارة مجموعات وقنوات تلقائية</li>
+                    <li><i class="fa fa-check-circle"></i>نظام متجر داخل تلغرام</li>
+                    <li><i class="fa fa-check-circle"></i>أوامر مخصصة / Inline Mode</li>
+                    <li><i class="fa fa-check-circle"></i>إشعارات وتنبيهات ذكية</li>
+                    <li><i class="fa fa-check-circle"></i>دعم فني 30 يوم</li>
+                </ul>
+                <div class="store-footer"><div class="store-price"><div class="from">يبدأ من</div><span class="amount">250</span><span class="unit"> درهم</span></div><button class="btn-store open-auth">اطلب الآن</button></div>
+            </div>
+        </div>
+        <div class="store-card">
+            <div class="store-header"><div class="store-icon si-web"><i class="fa fa-globe"></i></div><div class="store-info"><h3>موقع تعريفي فخم</h3><p>Landing Page احترافية</p></div></div>
+            <div class="store-body">
+                <ul class="store-features">
+                    <li><i class="fa fa-check-circle"></i>تصميم عصري وأنيميشن</li>
+                    <li><i class="fa fa-check-circle"></i>Responsive على كل الأجهزة</li>
+                    <li><i class="fa fa-check-circle"></i>SEO محسّن + سرعة عالية</li>
+                    <li><i class="fa fa-check-circle"></i>نموذج تواصل وخريطة</li>
+                    <li><i class="fa fa-check-circle"></i>نشر مجاني شهر أول</li>
+                </ul>
+                <div class="store-footer"><div class="store-price"><div class="from">يبدأ من</div><span class="amount">500</span><span class="unit"> درهم</span></div><button class="btn-store open-auth">اطلب الآن</button></div>
+            </div>
+        </div>
+        <div class="store-card">
+            <div class="store-header"><div class="store-icon si-full"><i class="fa fa-fire"></i></div><div class="store-info"><h3>حزمة Full-Stack</h3><p>موقع + بوت + أتمتة كاملة</p></div></div>
+            <div class="store-body">
+                <ul class="store-features">
+                    <li><i class="fa fa-check-circle"></i>موقع فخم + بوت (واتساب أو تلغرام)</li>
+                    <li><i class="fa fa-check-circle"></i>ربط كامل بين الموقع والبوت</li>
+                    <li><i class="fa fa-check-circle"></i>لوحة تحكم Admin</li>
+                    <li><i class="fa fa-check-circle"></i>استضافة شهر مجاناً</li>
+                    <li><i class="fa fa-check-circle"></i>دعم فني 60 يوم</li>
+                </ul>
+                <div class="store-footer"><div class="store-price"><div class="from">يبدأ من</div><span class="amount">900</span><span class="unit"> درهم</span></div><button class="btn-store open-auth">اطلب الآن</button></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:rgba(13,21,38,0.35)">
+    <div class="contact-wrap">
+        <div class="contact-info">
+            <div class="section-label">// تواصل</div>
+            <h2 class="section-title">خلينا نبدأ<br><span>مشروعك</span></h2>
+            <p>عندك فكرة أو مشروع؟ تواصل معي مباشرة وغنرد عليك في أسرع وقت. ما كاين مشروع صغير — كل فكرة تستاهل.</p>
+            <div class="contact-channels">
+                <a href="https://wa.me/212600000000" class="channel" target="_blank">
+                    <div class="ch-icon" style="background:rgba(37,211,102,0.1);color:#25d366"><i class="fab fa-whatsapp"></i></div>
+                    <div class="channel-text"><strong>واتساب</strong><span>تواصل مباشر وسريع</span></div>
+                    <i class="fa fa-arrow-left" style="margin-right:auto;color:var(--muted);font-size:13px"></i>
+                </a>
+                <a href="https://t.me/devbots" class="channel" target="_blank">
+                    <div class="ch-icon" style="background:rgba(0,136,204,0.1);color:#0088cc"><i class="fab fa-telegram"></i></div>
+                    <div class="channel-text"><strong>تلغرام</strong><span>@devbots</span></div>
+                    <i class="fa fa-arrow-left" style="margin-right:auto;color:var(--muted);font-size:13px"></i>
+                </a>
+                <a href="mailto:hello@devbots.ma" class="channel">
+                    <div class="ch-icon" style="background:rgba(0,212,255,0.1);color:var(--cyan)"><i class="fa fa-envelope"></i></div>
+                    <div class="channel-text"><strong>الإيميل</strong><span>hello@devbots.ma</span></div>
+                    <i class="fa fa-arrow-left" style="margin-right:auto;color:var(--muted);font-size:13px"></i>
+                </a>
+            </div>
+        </div>
+        <div class="contact-form">
+            <h3>أرسل رسالة</h3>
+            <div class="form-field"><input type="text" required><label>الاسم</label><i class="fa fa-user"></i></div>
+            <div class="form-field"><input type="email" required><label>الإيميل</label><i class="fa fa-envelope"></i></div>
+            <textarea class="form-ta" placeholder="وصف مشروعك..." onfocus="this.style.borderBottomColor='var(--cyan)'" onblur="this.style.borderBottomColor='rgba(255,255,255,0.2)'"></textarea>
+            <button class="btn-primary" style="width:100%;border:none" id="sendBtn" onclick="handleSend(this)">إرسال الرسالة</button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-logo">DEVBOTS</div>
+    <div class="footer-copy">© 2025 DevBots · صنع بشغف 🖤</div>
+    <div class="footer-links">
+        <a href="#about">من أنا</a>
+        <a href="#store">المتجر</a>
+        <a href="#contact">تواصل</a>
+    </div>
+</footer>
+
+<script>
+// ── MODAL ──
+const modal = document.getElementById('authModal');
+const aw = document.getElementById('authWrapper');
+
+function openModal() {
+    modal.style.display = 'flex';
+    requestAnimationFrame(() => { requestAnimationFrame(() => modal.classList.add('visible')); });
+}
+function closeModal() {
+    modal.classList.remove('visible');
+    setTimeout(() => modal.style.display = 'none', 400);
+}
+
+document.querySelectorAll('.open-auth').forEach(el =>
+    el.addEventListener('click', e => { e.preventDefault(); openModal(); })
+);
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+document.querySelector('.reg-trigger').addEventListener('click', e => { e.preventDefault(); aw.classList.add('toggled'); });
+document.querySelector('.login-trigger').addEventListener('click', e => { e.preventDefault(); aw.classList.remove('toggled'); });
+
+// ── ESCAPE BUTTON (merged from Login_form_2) ──
+function setupEscape(btnId, fieldIds, msgId) {
+    const btn = document.getElementById(btnId);
+    const msg = document.getElementById(msgId);
+    const dirs = ['esc-left','esc-top','esc-right','esc-bot'];
+    let idx = 0;
+
+    function allFilled() {
+        return fieldIds.every(id => document.getElementById(id).value.trim() !== '');
+    }
+
+    function tryEscape() {
+        if (allFilled()) return;
+        const cur = dirs[idx % dirs.length];
+        const nxt = dirs[(idx + 1) % dirs.length];
+        btn.classList.remove(...dirs, 'no-esc');
+        btn.classList.add(nxt);
+        idx++;
+    }
+
+    function updateMsg() {
+        if (!allFilled()) {
+            msg.style.color = '#ff6b6b';
+            msg.textContent = 'عبي جميع الحقول أولاً 😏';
+            btn.disabled = true;
+        } else {
+            msg.style.color = 'var(--cyan2)';
+            msg.textContent = '✓ كل شيء مليح، يمكنك المتابعة';
+            btn.disabled = false;
+            btn.classList.remove(...dirs);
+            btn.classList.add('no-esc');
+        }
+    }
+
+    btn.addEventListener('mouseover', tryEscape);
+    btn.addEventListener('touchstart', tryEscape, {passive:true});
+    fieldIds.forEach(id => document.getElementById(id).addEventListener('input', updateMsg));
+}
+
+setupEscape('siBtn', ['si-u','si-p'], 'siMsg');
+setupEscape('suBtn', ['su-u','su-e','su-p'], 'suMsg');
+
+// ── CONTACT SEND ──
+function handleSend(btn) {
+    btn.textContent = '✓ تم الإرسال!';
+    btn.style.background = 'var(--cyan2)';
+    setTimeout(() => {
+        btn.textContent = 'إرسال الرسالة';
+        btn.style.background = 'var(--cyan)';
+    }, 3000);
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            e.target.style.opacity = '1';
+            e.target.style.transform = 'translateY(0)';
+            observer.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.service-card, .store-card, .channel, .skill-tag').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, border-color .35s, box-shadow .35s, background .35s';
+    observer.observe(el);
+});
+</script>
+</body>
+</html>
